@@ -1,0 +1,41 @@
+.contador-row {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F0F2F5;
+}
+
+.contador-item {
+  flex: 1;
+  text-align: center;
+  .cnt-num { display: block; font-size: 22px; font-weight: 700; color: #4CAF82; }
+  .cnt-label { font-size: 10px; color: #9E9E9E; text-transform: uppercase; letter-spacing: 0.04em; }
+}
+
+.avatar-circle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #EDE7F6; color: #5C6BC0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+  margin-right: 12px; flex-shrink: 0;
+}
+
+.vol-item {
+  --padding-start: 0;
+  --background: #FFFFFF;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  ion-label {
+    h3 { font-size: 14px; font-weight: 600; color: #37474F; }
+    p { font-size: 12px; margin-top: 3px; display: flex; align-items: center; gap: 3px; flex-wrap: wrap; color: #78909C; }
+  }
+}
+
+.empty-state {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 50px 20px; color: #BDBDBD;
+  ion-icon { font-size: 56px; margin-bottom: 10px; }
+  p { font-size: 14px; }
+}

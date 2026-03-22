@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>Agenda de Eventos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="intro-banner">
+    <ion-icon name="storefront-outline"></ion-icon>
+    <div>
+      <strong>Bazar Solidário</strong>
+      <span>Novo Hamburgo - RS</span>
+    </div>
+  </div>
+
+  <ion-list lines="none" class="eventos-list">
+
+    <ion-card
+      *ngFor="let evento of eventos"
+      class="evento-card"
+      [class.proximo]="eProximo(evento.data)"
+      [class.passado]="isPast(evento.data)">
+
+      <!-- Chip "Próximo" -->
+      <ion-chip
+        *ngIf="eProximo(evento.data)"
+        color="success"
+        class="chip-proximo">
+        <ion-icon name="star-outline"></ion-icon>
+        <ion-label>Próximo evento</ion-label>
+      </ion-chip>
+
+      <ion-card-header class="evento-header" (click)="toggleEvento(evento.id)">
+        <!-- Calendário visual -->
+        <div class="cal-box" [class.cal-success]="eProximo(evento.data)">
+          <span class="cal-dia">{{ getDia(evento.data) }}</span>
+          <span class="cal-mes">{{ getMes(evento.data) }}</span>
+        </div>
+
+        <!-- Info principal -->
+        <div class="evento-info">
+          <ion-card-title class="ev-titulo">{{ evento.titulo }}</ion-card-title>
+          <ion-card-subtitle class="ev-local">
+            <ion-icon name="business-outline"></ion-icon>
+            {{ evento.local }}
+          </ion-card-subtitle>
+          <ion-card-subtitle class="ev-horario">
+            <ion-icon name="time-outline"></ion-icon>
+            {{ evento.horaInicio }}h às {{ evento.horaFim }}h
+          </ion-card-subtitle>
+        </div>
+
+        <ion-icon
+          [name]="eventoExpandido === evento.id ? 'chevron-up-outline' : 'chevron-down-outline'"
+          class="chevron">
+        </ion-icon>
+      </ion-card-header>
+
+      <!-- Conteúdo expandido -->
+      <ion-card-content *ngIf="eventoExpandido === evento.id" class="evento-detalhes">
+
+        <p class="ev-descricao">{{ evento.descricao }}</p>
+
+        <div class="endereco-row">
+          <ion-icon name="location-outline" color="danger"></ion-icon>
+          <span>{{ evento.endereco }}, {{ evento.bairro }}<br>{{ evento.cidade }}</span>
+        </div>
+
+        <!-- Mapa embed -->
+        <div class="mapa-container">
+          <iframe
+            [src]="urlMapaEmbed(evento) | safe"
+            width="100%"
+            height="200"
+            style="border:0; border-radius: 8px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="btn-row">
+          <ion-button expand="block" color="primary" fill="outline" (click)="abrirMaps(evento)">
+            <ion-icon slot="start" name="navigate-outline"></ion-icon>
+            Abrir no Google Maps
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </ion-list>
+
+</ion-content>

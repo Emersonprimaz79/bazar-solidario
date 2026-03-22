@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>Voluntários</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="cadastro">
+        <ion-icon slot="icon-only" name="person-add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="filtro">
+      <ion-segment-button value="todos"><ion-label>Todos</ion-label></ion-segment-button>
+      <ion-segment-button value="manha"><ion-label>Manhã</ion-label></ion-segment-button>
+      <ion-segment-button value="tarde"><ion-label>Tarde</ion-label></ion-segment-button>
+      <ion-segment-button value="integral"><ion-label>Integral</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Contadores -->
+  <div class="contador-row">
+    <div class="contador-item">
+      <span class="cnt-num">{{ voluntarios.length }}</span>
+      <span class="cnt-label">cadastrados</span>
+    </div>
+    <div class="contador-item">
+      <span class="cnt-num">{{ voluntarios | filtroDisp:'manha' }}</span>
+      <span class="cnt-label">manhã</span>
+    </div>
+    <div class="contador-item">
+      <span class="cnt-num">{{ voluntarios | filtroDisp:'tarde' }}</span>
+      <span class="cnt-label">tarde</span>
+    </div>
+    <div class="contador-item">
+      <span class="cnt-num">{{ voluntarios | filtroDisp:'integral' }}</span>
+      <span class="cnt-label">integral</span>
+    </div>
+  </div>
+
+  <!-- Lista -->
+  <ion-list class="ion-padding-horizontal">
+    <ion-item
+      *ngFor="let vol of voluntariosFiltrados"
+      class="vol-item"
+      detail="false">
+      <div slot="start" class="avatar-circle">
+        {{ iniciais(vol.nome) }}
+      </div>
+      <ion-label>
+        <h3>{{ vol.nome }}</h3>
+        <p>
+          <ion-icon name="location-outline" style="font-size:11px"></ion-icon>
+          {{ vol.bairro }} — {{ vol.cidade }}
+        </p>
+        <p>
+          <ion-badge [color]="corDisponibilidade(vol.disponibilidade)">
+            {{ labelDisponibilidade(vol.disponibilidade) }}
+          </ion-badge>
+          &nbsp;
+          <small style="color:var(--ion-color-medium); font-size:11px">{{ vol.habilidades }}</small>
+        </p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" color="success" (click)="abrirWhatsapp(vol.telefone)">
+        <ion-icon name="logo-whatsapp"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="voluntariosFiltrados.length === 0" class="empty-state">
+    <ion-icon name="people-outline"></ion-icon>
+    <p>Nenhum voluntário neste turno</p>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="success" routerLink="cadastro">
+      <ion-icon name="person-add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

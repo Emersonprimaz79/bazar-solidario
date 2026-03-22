@@ -1,0 +1,67 @@
+.evento-destaque {
+  margin: 0 0 16px;
+  border-left: 4px solid #4CAF82;
+
+  ion-card-title { font-size: 17px; margin-bottom: 4px; color: #37474F; }
+  ion-card-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    margin-top: 4px;
+    color: #666;
+    ion-icon { font-size: 13px; }
+  }
+}
+
+.stats-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 14px 8px;
+  text-align: center;
+  border: 1px solid #EAEAEA;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+
+  .stat-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: #4CAF82;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: #9E9E9E;
+    margin-top: 2px;
+  }
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9E9E9E;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.menu-card {
+  border-radius: 14px;
+  margin: 4px;
+  background: #FFFFFF;
+
+  ion-card-content {
+    padding: 18px 8px;
+    p {
+      font-size: 13px;
+      margin-top: 8px;
+      color: #546E7A;
+      font-weight: 500;
+    }
+  }
+}

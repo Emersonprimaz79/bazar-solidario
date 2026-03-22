@@ -1,0 +1,10 @@
+{
+  "name": "bazar-solidario",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular",
+  "flags": {
+    "open": false
+  }
+}

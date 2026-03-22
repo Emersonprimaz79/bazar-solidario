@@ -1,0 +1,93 @@
+.intro-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #4CAF82, #5eba90);
+  color: white;
+
+  ion-icon { font-size: 28px; opacity: 0.9; }
+  strong { display: block; font-size: 15px; font-weight: 600; }
+  span { font-size: 12px; opacity: 0.85; }
+}
+
+.eventos-list { padding: 12px; }
+
+.evento-card {
+  border-radius: 14px;
+  margin-bottom: 12px;
+  background: #FFFFFF;
+  border: 1px solid #EAEAEA;
+
+  &.proximo { border-color: #4CAF82; border-width: 1.5px; }
+  &.passado { opacity: 0.5; }
+}
+
+.chip-proximo {
+  margin: 10px 12px 0;
+  font-size: 11px;
+  height: 24px;
+  --background: #E8F5EE;
+  --color: #3d9e72;
+}
+
+.evento-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  cursor: pointer;
+}
+
+.cal-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  min-width: 50px;
+  height: 54px;
+  border-radius: 12px;
+  background: #F4F6F8;
+  border: 1px solid #E9ECEF;
+
+  .cal-dia { font-size: 22px; font-weight: 700; color: #37474F; line-height: 1; }
+  .cal-mes { font-size: 10px; font-weight: 600; color: #9E9E9E; letter-spacing: 0.04em; }
+
+  &.cal-success {
+    background: #E8F5EE;
+    border-color: #b2dfcf;
+    .cal-dia { color: #3d9e72; }
+    .cal-mes { color: #4CAF82; }
+  }
+}
+
+.evento-info {
+  flex: 1;
+  .ev-titulo { font-size: 15px; font-weight: 600; white-space: normal; margin-bottom: 4px; color: #37474F; }
+  ion-card-subtitle {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 12px; margin-top: 3px; color: #78909C;
+    ion-icon { font-size: 13px; }
+  }
+}
+
+.chevron { font-size: 18px; color: #BDBDBD; }
+
+.evento-detalhes {
+  border-top: 1px solid #F0F2F5;
+  padding: 14px;
+
+  .ev-descricao { font-size: 13px; color: #607D8B; line-height: 1.6; margin-bottom: 12px; }
+
+  .endereco-row {
+    display: flex; align-items: flex-start; gap: 6px;
+    font-size: 13px; color: #546E7A; margin-bottom: 14px;
+    ion-icon { font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+  }
+
+  .mapa-container {
+    border-radius: 10px; overflow: hidden;
+    margin-bottom: 12px; border: 1px solid #E9ECEF;
+  }
+}

@@ -1,0 +1,121 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Ser Voluntário</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="hero-voluntario">
+    <ion-icon name="heart-outline" color="success"></ion-icon>
+    <div>
+      <strong>Faça a diferença!</strong>
+      <span>Junte-se aos voluntários do Bazar Solidário de Novo Hamburgo</span>
+    </div>
+  </div>
+
+  <form [formGroup]="form">
+
+    <!-- Nome -->
+    <ion-item [class.ion-invalid]="campoInvalido('nome')" class="campo">
+      <ion-label position="stacked">Nome completo *</ion-label>
+      <ion-input formControlName="nome" placeholder="Seu nome completo" type="text"></ion-input>
+      <ion-note slot="error">Informe seu nome completo</ion-note>
+    </ion-item>
+
+    <!-- Telefone -->
+    <ion-item [class.ion-invalid]="campoInvalido('telefone')" class="campo">
+      <ion-label position="stacked">Telefone / WhatsApp *</ion-label>
+      <ion-input formControlName="telefone" placeholder="(51) 99999-9999" type="tel"></ion-input>
+      <ion-note slot="error">Formato: (51) 99999-9999</ion-note>
+    </ion-item>
+
+    <!-- Bairro -->
+    <ion-item [class.ion-invalid]="campoInvalido('bairro')" class="campo">
+      <ion-label position="stacked">Bairro *</ion-label>
+      <ion-select formControlName="bairro" placeholder="Selecione" interface="action-sheet">
+        <ion-select-option *ngFor="let b of bairrosNH" [value]="b">{{ b }}</ion-select-option>
+      </ion-select>
+      <ion-note slot="error">Selecione seu bairro</ion-note>
+    </ion-item>
+
+    <!-- Cidade (fixo) -->
+    <ion-item class="campo">
+      <ion-label position="stacked">Cidade</ion-label>
+      <ion-input formControlName="cidade" readonly></ion-input>
+    </ion-item>
+
+    <!-- Disponibilidade -->
+    <div class="secao">
+      <p class="secao-label">Disponibilidade *</p>
+      <div class="disp-grid">
+        <div
+          class="disp-item"
+          [class.sel-warning]="form.get('disponibilidade')?.value === 'manha'"
+          (click)="form.patchValue({disponibilidade: 'manha'})">
+          <ion-icon name="sunny-outline"></ion-icon>
+          <span>Manhã</span>
+          <small>até 12h</small>
+        </div>
+        <div
+          class="disp-item"
+          [class.sel-tertiary]="form.get('disponibilidade')?.value === 'tarde'"
+          (click)="form.patchValue({disponibilidade: 'tarde'})">
+          <ion-icon name="partly-sunny-outline"></ion-icon>
+          <span>Tarde</span>
+          <small>após 12h</small>
+        </div>
+        <div
+          class="disp-item"
+          [class.sel-success]="form.get('disponibilidade')?.value === 'integral'"
+          (click)="form.patchValue({disponibilidade: 'integral'})">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>Integral</span>
+          <small>dia todo</small>
+        </div>
+      </div>
+      <p *ngIf="campoInvalido('disponibilidade')" class="erro-disp">Selecione sua disponibilidade</p>
+    </div>
+
+    <!-- Habilidades -->
+    <div class="secao">
+      <p class="secao-label">Como posso ajudar?</p>
+      <div class="chips-habilidades">
+        <ion-chip
+          *ngFor="let h of habilidadesSugeridas"
+          [color]="selecionado(h) ? 'success' : 'medium'"
+          [outline]="!selecionado(h)"
+          (click)="toggleHabilidade(h)">
+          <ion-icon *ngIf="selecionado(h)" name="checkmark-outline"></ion-icon>
+          <ion-label>{{ h }}</ion-label>
+        </ion-chip>
+      </div>
+    </div>
+
+    <!-- Campo texto extra -->
+    <ion-item class="campo">
+      <ion-label position="stacked">Outras habilidades / observações</ion-label>
+      <ion-textarea
+        formControlName="habilidades"
+        rows="2"
+        placeholder="Ex: tenho carro, falo inglês, sou cozinheira...">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-button
+      expand="block"
+      color="success"
+      class="btn-cadastrar"
+      (click)="enviar()">
+      <ion-icon slot="start" name="heart-outline"></ion-icon>
+      Quero ser voluntário!
+    </ion-button>
+
+  </form>
+
+</ion-content>

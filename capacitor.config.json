@@ -1,0 +1,8 @@
+{
+  "appId": "br.com.bazarsolidario.app",
+  "appName": "Bazar Solidário",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

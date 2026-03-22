@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>Doações</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="nova">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="filtro" scrollable>
+      <ion-segment-button value="todos">
+        <ion-label>Todos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="roupa">
+        <ion-label>Roupas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="alimento">
+        <ion-label>Alimentos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="brinquedo">
+        <ion-label>Brinquedos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="movel">
+        <ion-label>Móveis</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-list *ngIf="doacoesFiltradas.length > 0">
+    <ion-item-sliding *ngFor="let doacao of doacoesFiltradas">
+      <ion-item detail>
+        <ion-avatar slot="start" style="background: var(--ion-color-light); display:flex; align-items:center; justify-content:center; border-radius: 8px;">
+          <ion-icon
+            [name]="doacao.tipo === 'roupa' ? 'shirt-outline' :
+                    doacao.tipo === 'alimento' ? 'fast-food-outline' :
+                    doacao.tipo === 'brinquedo' ? 'happy-outline' :
+                    doacao.tipo === 'movel' ? 'cube-outline' : 'gift-outline'"
+            [color]="corTipo(doacao.tipo)"
+            style="font-size: 22px;">
+          </ion-icon>
+        </ion-avatar>
+        <ion-label>
+          <h3>{{ doacao.descricao }}</h3>
+          <p>
+            <ion-icon name="person-outline" style="font-size:11px;"></ion-icon>
+            {{ doacao.nomeDoador }}
+          </p>
+          <p>
+            <ion-icon name="location-outline" style="font-size:11px;"></ion-icon>
+            {{ doacao.endereco }} — {{ doacao.bairro }}
+          </p>
+          <p>
+            <ion-badge [color]="corTipo(doacao.tipo)">{{ labelTipo(doacao.tipo) }}</ion-badge>
+            &nbsp;
+            <ion-badge [color]="doacao.status === 'pendente' ? 'warning' : 'success'">
+              {{ doacao.status === 'pendente' ? 'Aguardando coleta' : 'Coletado' }}
+            </ion-badge>
+          </p>
+        </ion-label>
+      </ion-item>
+    </ion-item-sliding>
+  </ion-list>
+
+  <div *ngIf="doacoesFiltradas.length === 0" class="empty-state">
+    <ion-icon name="gift-outline"></ion-icon>
+    <p>Nenhuma doação encontrada</p>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="success" routerLink="nova">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

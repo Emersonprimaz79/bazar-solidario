@@ -1,0 +1,112 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Nova Doação</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Tipo do item -->
+  <div class="secao">
+    <p class="secao-label">Tipo do item *</p>
+    <div class="tipo-grid">
+      <div
+        *ngFor="let t of tipos"
+        class="tipo-item"
+        [class.selecionado]="tipoSelecionado === t.valor"
+        (click)="selecionarTipo(t.valor)">
+        <ion-icon [name]="t.icone" [color]="tipoSelecionado === t.valor ? t.cor : 'medium'"></ion-icon>
+        <span>{{ t.label }}</span>
+      </div>
+    </div>
+  </div>
+
+  <form [formGroup]="form">
+
+    <!-- Descrição -->
+    <ion-item [class.ion-invalid]="campoInvalido('descricao')" class="campo">
+      <ion-label position="stacked">
+        Descrição do item *
+      </ion-label>
+      <ion-textarea
+        formControlName="descricao"
+        rows="3"
+        placeholder="Ex: 2 caixas com roupas infantis tamanhos 4 a 8 anos, em bom estado">
+      </ion-textarea>
+      <ion-note slot="error">Descreva o item com pelo menos 10 caracteres</ion-note>
+    </ion-item>
+
+    <!-- Nome -->
+    <ion-item [class.ion-invalid]="campoInvalido('nomeDoador')" class="campo">
+      <ion-label position="stacked">Seu nome *</ion-label>
+      <ion-input
+        formControlName="nomeDoador"
+        placeholder="Nome completo"
+        type="text">
+      </ion-input>
+      <ion-note slot="error">Informe seu nome completo</ion-note>
+    </ion-item>
+
+    <!-- Telefone -->
+    <ion-item [class.ion-invalid]="campoInvalido('telefone')" class="campo">
+      <ion-label position="stacked">Telefone / WhatsApp *</ion-label>
+      <ion-input
+        formControlName="telefone"
+        placeholder="(51) 99999-9999"
+        type="tel">
+      </ion-input>
+      <ion-note slot="error">Formato: (51) 99999-9999</ion-note>
+    </ion-item>
+
+    <!-- Endereço -->
+    <ion-item [class.ion-invalid]="campoInvalido('endereco')" class="campo">
+      <ion-label position="stacked">Endereço para coleta *</ion-label>
+      <ion-input
+        formControlName="endereco"
+        placeholder="Rua, número"
+        type="text">
+      </ion-input>
+      <ion-note slot="error">Informe o endereço para coleta</ion-note>
+    </ion-item>
+
+    <!-- Bairro -->
+    <ion-item [class.ion-invalid]="campoInvalido('bairro')" class="campo">
+      <ion-label position="stacked">Bairro *</ion-label>
+      <ion-select formControlName="bairro" placeholder="Selecione o bairro" interface="action-sheet">
+        <ion-select-option value="Centro">Centro</ion-select-option>
+        <ion-select-option value="Hamburgo Velho">Hamburgo Velho</ion-select-option>
+        <ion-select-option value="Primavera">Primavera</ion-select-option>
+        <ion-select-option value="Santo Afonso">Santo Afonso</ion-select-option>
+        <ion-select-option value="Canudos">Canudos</ion-select-option>
+        <ion-select-option value="Rio Branco">Rio Branco</ion-select-option>
+        <ion-select-option value="Rondônia">Rondônia</ion-select-option>
+        <ion-select-option value="São Jorge">São Jorge</ion-select-option>
+        <ion-select-option value="Outro">Outro bairro</ion-select-option>
+      </ion-select>
+      <ion-note slot="error">Selecione o bairro</ion-note>
+    </ion-item>
+
+    <!-- Mapa placeholder -->
+    <div class="mapa-placeholder">
+      <ion-icon name="map-outline" color="success"></ion-icon>
+      <p>Localização será exibida no mapa após cadastro</p>
+      <small>Novo Hamburgo - RS</small>
+    </div>
+
+    <ion-button
+      expand="block"
+      color="success"
+      class="btn-enviar"
+      (click)="enviar()">
+      <ion-icon slot="start" name="send-outline"></ion-icon>
+      Enviar doação
+    </ion-button>
+
+  </form>
+
+</ion-content>

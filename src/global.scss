@@ -1,0 +1,76 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+ion-content {
+  --background: #F4F6F8;
+}
+
+ion-toolbar {
+  --background: #FFFFFF;
+  --color: #37474F;
+  --border-color: #E9ECEF;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+ion-toolbar[color="success"] {
+  --background: #4CAF82;
+  --color: #ffffff;
+}
+
+ion-tab-bar {
+  --background: #FFFFFF;
+  --border: 1px solid #E9ECEF;
+  box-shadow: 0 -1px 8px rgba(0,0,0,0.06);
+}
+
+ion-tab-button {
+  --color: #9E9E9E;
+  --color-selected: #4CAF82;
+}
+
+ion-card {
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  border: 1px solid #EAEAEA;
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+
+ion-item {
+  --background: #FFFFFF;
+  --border-radius: 8px;
+  --border-color: #F0F0F0;
+}
+
+ion-list {
+  background: transparent;
+}
+
+ion-badge {
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+ion-segment {
+  --background: #F0F2F5;
+}
+
+ion-segment-button {
+  --color: #9E9E9E;
+  --color-checked: #4CAF82;
+  --indicator-color: #FFFFFF;
+}
+
+ion-chip {
+  --background: #E8F5EE;
+  --color: #3d9e72;
+}
