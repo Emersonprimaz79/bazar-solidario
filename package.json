@@ -29,6 +29,7 @@
     "@angular/cli": "^17.0.0",
     "@angular/compiler": "^17.0.0",
     "@angular/compiler-cli": "^17.0.0",
+    "@capacitor/assets": "^3.0.5",
     "@ionic/cli": "^7.0.0",
     "sass": "^1.69.0",
     "typescript": "^5.2.0"
